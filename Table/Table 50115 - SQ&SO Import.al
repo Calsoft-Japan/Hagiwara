@@ -49,6 +49,18 @@ table 50115 "SQ&SO Import"
         field(14; "Error Description"; Text[250])
         {
         }
+        field(15; "Currency Code"; Code[10])
+        {
+        }
+        field(16; "Remarks"; Text[30])
+        {
+        }
+        field(17; "Save Customer Order No."; Text[35])
+        {
+        }
+        field(18; "Customer Item No."; Code[20])
+        {
+        }
     }
     keys
     {
