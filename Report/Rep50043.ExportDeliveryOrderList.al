@@ -45,7 +45,8 @@ report 50043 "Export Delivery Order List "
                     CustomerRec: Record Customer;
                     //Customer: Record Customer;
                     ItemType: Text[30];
-                    CountryOfOrigin: Code[10];
+                    CountryOfOriginFE: Code[10];
+                    CountryOfOriginBE: Code[10];
                     ShortageFlag: Boolean;
                     Shortage: Text[2];
                     QtyToShip: Decimal;
@@ -90,10 +91,16 @@ report 50043 "Export Delivery Order List "
                         //CS016 Begin
                         SalesHeader.GET(SalesHeader."Document Type"::Order, "Sales Line"."Document No.");
                         CustomerRec.GET(SalesHeader."Sell-to Customer No.");
+                        //T20261127.0001
+                        /*
                         IF CustomerRec."Default Country/Region of Org" = CustomerRec."Default Country/Region of Org"::"Front-end" THEN
-                            CountryOfOrigin := ItemRec."Country/Region of Org Cd (FE)"
+                            CountryOfOriginFE := ItemRec."Country/Region of Org Cd (FE)"
                         ELSE
-                            CountryOfOrigin := ItemRec."Country/Region of Origin Code";
+                            CountryOfOriginFE := ItemRec."Country/Region of Origin Code";
+                        */
+                        //T20261127.0001
+                        CountryOfOriginFE := ItemRec."Country/Region of Org Cd (FE)";
+                        CountryOfOriginBE := ItemRec."Country/Region of Origin Code";
                         //CS016 End
                     END;
                     // YUKA for Hagiwara 20041127
@@ -154,36 +161,39 @@ report 50043 "Export Delivery Order List "
                     CSVBuffer.InsertEntry(LineNo, 25, "Sales Line"."Customer Order No.");
                     CSVBuffer.InsertEntry(LineNo, 26, "Sales Line"."Parts No.");
                     CSVBuffer.InsertEntry(LineNo, 27, "Sales Line".Rank);
-                    CSVBuffer.InsertEntry(LineNo, 28, CountryOfOrigin);
-                    CSVBuffer.InsertEntry(LineNo, 29, "Sales Line"."Customer Item No.");
-                    CSVBuffer.InsertEntry(LineNo, 30, '"' + Format("Sales Line"."No.") + '"');
+                    CSVBuffer.InsertEntry(LineNo, 28, CountryOfOriginFE);
+                    CSVBuffer.InsertEntry(LineNo, 29, CountryOfOriginBE); //T20261127.0001
+                    CSVBuffer.InsertEntry(LineNo, 30, "Sales Line"."Customer Item No.");
+                    CSVBuffer.InsertEntry(LineNo, 31, '"' + Format("Sales Line"."No.") + '"');
                     //N005
                     //CSVBuffer.InsertEntry(LineNo, 31, '"' + Format("Sales Line"."Unit Price") + '"');
-                    CSVBuffer.InsertEntry(LineNo, 31, '"' + Format("Sales Line"."Approved Unit Price") + '"');
+                    CSVBuffer.InsertEntry(LineNo, 32, '"' + Format("Sales Line"."Approved Unit Price") + '"');
                     //N005
                     //BC Upgrade Begin
                     //CSVBuffer.InsertEntry(LineNo, 32, "Sales Line"."Currency Code");
                     if "Sales Line"."Currency Code" <> '' then begin
-                        CSVBuffer.InsertEntry(LineNo, 32, "Sales Line"."Currency Code");
+                        CSVBuffer.InsertEntry(LineNo, 33, "Sales Line"."Currency Code");
                     end else begin
-                        CSVBuffer.InsertEntry(LineNo, 32, recGLSetup."LCY Code");
+                        CSVBuffer.InsertEntry(LineNo, 33, recGLSetup."LCY Code");
                     end;
                     //BC Upgrade End
                     //N005 begin
                     //CSVBuffer.InsertEntry(LineNo, 33, '"' + Format("Sales Line"."Outstanding Quantity") + '"');
-                    CSVBuffer.InsertEntry(LineNo, 33, '"' + Format("Sales Line"."Approved Quantity" - "Sales Line"."Quantity Shipped") + '"');
+                    CSVBuffer.InsertEntry(LineNo, 34, '"' + Format("Sales Line"."Approved Quantity" - "Sales Line"."Quantity Shipped") + '"');
                     //N005 end
-                    CSVBuffer.InsertEntry(LineNo, 34, '"' + Format(QtyToShip) + Shortage + '"');
-                    CSVBuffer.InsertEntry(LineNo, 35, '"' + "Sales Line"."OEM Name" + '"');
-                    CSVBuffer.InsertEntry(LineNo, 36, Format("Sales Line"."Requested Delivery Date_1"));
-                    CSVBuffer.InsertEntry(LineNo, 37, "Sales Line"."Document No.");
-                    CSVBuffer.InsertEntry(LineNo, 38, Format("Sales Line"."Line No."));
-                    CSVBuffer.InsertEntry(LineNo, 39, "Sales Line"."Sell-to Customer No.");
-                    CSVBuffer.InsertEntry(LineNo, 40, '"' + CustomerRec.Name.replace('"', '""') + '"');
-                    CSVBuffer.InsertEntry(LineNo, 41, CustomerRec.County);
-                    CSVBuffer.InsertEntry(LineNo, 42, CustomerRec."Country/Region Code");
-                    CSVBuffer.InsertEntry(LineNo, 43, CustomerRec."Shipment Method Code");
-                    CSVBuffer.InsertEntry(LineNo, 44, '"' + CompanyInfo.Name.replace('"', '""') + '"');
+                    //CSVBuffer.InsertEntry(LineNo, 35, '"' + Format(QtyToShip) + Shortage + '"'); //T20261127.0001
+                    CSVBuffer.InsertEntry(LineNo, 35, '"' + Format(QtyToShip) + '"'); //T20261127.0001
+                    CSVBuffer.InsertEntry(LineNo, 36, '"' + Shortage + '"'); //T20261127.0001
+                    CSVBuffer.InsertEntry(LineNo, 37, '"' + "Sales Line"."OEM Name" + '"');
+                    CSVBuffer.InsertEntry(LineNo, 38, Format("Sales Line"."Requested Delivery Date_1"));
+                    CSVBuffer.InsertEntry(LineNo, 39, "Sales Line"."Document No.");
+                    CSVBuffer.InsertEntry(LineNo, 40, Format("Sales Line"."Line No."));
+                    CSVBuffer.InsertEntry(LineNo, 41, "Sales Line"."Sell-to Customer No.");
+                    CSVBuffer.InsertEntry(LineNo, 42, '"' + CustomerRec.Name.replace('"', '""') + '"');
+                    CSVBuffer.InsertEntry(LineNo, 43, CustomerRec.County);
+                    CSVBuffer.InsertEntry(LineNo, 44, CustomerRec."Country/Region Code");
+                    CSVBuffer.InsertEntry(LineNo, 45, CustomerRec."Shipment Method Code");
+                    CSVBuffer.InsertEntry(LineNo, 46, '"' + CompanyInfo.Name.replace('"', '""') + '"');
                 end;
             }
 
@@ -450,23 +460,26 @@ report 50043 "Export Delivery Order List "
         CSVBuffer.InsertEntry(LineNo, 25, 'Customer PO/No.');
         CSVBuffer.InsertEntry(LineNo, 26, 'Product Name');
         CSVBuffer.InsertEntry(LineNo, 27, 'Rank');
-        CSVBuffer.InsertEntry(LineNo, 28, 'C/O');
-        CSVBuffer.InsertEntry(LineNo, 29, 'Customer P/N');
-        CSVBuffer.InsertEntry(LineNo, 30, 'Item No.');
-        CSVBuffer.InsertEntry(LineNo, 31, 'Unit Price');
-        CSVBuffer.InsertEntry(LineNo, 32, 'Currency Code');
-        CSVBuffer.InsertEntry(LineNo, 33, 'O/S Qty.');
-        CSVBuffer.InsertEntry(LineNo, 34, 'Qty. to Ship');
-        CSVBuffer.InsertEntry(LineNo, 35, 'OEM');
-        CSVBuffer.InsertEntry(LineNo, 36, 'Req. Del. Date');
-        CSVBuffer.InsertEntry(LineNo, 37, 'SO No.');
-        CSVBuffer.InsertEntry(LineNo, 38, 'Line No.');
-        CSVBuffer.InsertEntry(LineNo, 39, 'Customer No.');
-        CSVBuffer.InsertEntry(LineNo, 40, 'Customer Name');
-        CSVBuffer.InsertEntry(LineNo, 41, 'Customer County');
-        CSVBuffer.InsertEntry(LineNo, 42, 'Customer Country/Region Code');
-        CSVBuffer.InsertEntry(LineNo, 43, 'Customer Shipment Method Code');
-        CSVBuffer.InsertEntry(LineNo, 44, 'Company Name');
+        //CSVBuffer.InsertEntry(LineNo, 28, 'C/O'); //T20261127.0001
+        CSVBuffer.InsertEntry(LineNo, 28, 'C/O (Front-end)'); //T20261127.0001
+        CSVBuffer.InsertEntry(LineNo, 29, 'C/O (Back-end)'); //T20261127.0001
+        CSVBuffer.InsertEntry(LineNo, 30, 'Customer P/N');
+        CSVBuffer.InsertEntry(LineNo, 31, 'Item No.');
+        CSVBuffer.InsertEntry(LineNo, 32, 'Unit Price');
+        CSVBuffer.InsertEntry(LineNo, 33, 'Currency Code');
+        CSVBuffer.InsertEntry(LineNo, 34, 'O/S Qty.');
+        CSVBuffer.InsertEntry(LineNo, 35, 'Qty. to Ship');
+        CSVBuffer.InsertEntry(LineNo, 36, 'Inventory Shortage'); //T20261127.0001
+        CSVBuffer.InsertEntry(LineNo, 37, 'OEM');
+        CSVBuffer.InsertEntry(LineNo, 38, 'Req. Del. Date');
+        CSVBuffer.InsertEntry(LineNo, 39, 'SO No.');
+        CSVBuffer.InsertEntry(LineNo, 40, 'Line No.');
+        CSVBuffer.InsertEntry(LineNo, 41, 'Customer No.');
+        CSVBuffer.InsertEntry(LineNo, 42, 'Customer Name');
+        CSVBuffer.InsertEntry(LineNo, 43, 'Customer County');
+        CSVBuffer.InsertEntry(LineNo, 44, 'Customer Country/Region Code');
+        CSVBuffer.InsertEntry(LineNo, 45, 'Customer Shipment Method Code');
+        CSVBuffer.InsertEntry(LineNo, 46, 'Company Name');
     end;
 }
 
