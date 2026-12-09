@@ -1049,98 +1049,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>0.42333cm</Height>
-                                    <TablixCells>
-                                      <TablixCell>
-                                        <CellContents>
-                                          <Textbox Name="textbox4">
-                                            <KeepTogether>true</KeepTogether>
-                                            <Paragraphs>
-                                              <Paragraph>
-                                                <TextRuns>
-                                                  <TextRun>
-                                                    <Value />
-                                                    <Style>
-                                                      <FontSize>9pt</FontSize>
-                                                    </Style>
-                                                  </TextRun>
-                                                </TextRuns>
-                                                <Style />
-                                              </Paragraph>
-                                            </Paragraphs>
-                                            <rd:DefaultName>textbox4</rd:DefaultName>
-                                            <ZIndex>141</ZIndex>
-                                            <Style>
-                                              <PaddingLeft>2pt</PaddingLeft>
-                                              <PaddingRight>2pt</PaddingRight>
-                                              <PaddingTop>2pt</PaddingTop>
-                                              <PaddingBottom>2pt</PaddingBottom>
-                                            </Style>
-                                          </Textbox>
-                                        </CellContents>
-                                      </TablixCell>
-                                      <TablixCell>
-                                        <CellContents>
-                                          <Textbox Name="textbox6">
-                                            <KeepTogether>true</KeepTogether>
-                                            <Paragraphs>
-                                              <Paragraph>
-                                                <TextRuns>
-                                                  <TextRun>
-                                                    <Value>=Fields!Desc_SalesInvLine.Value</Value>
-                                                    <Style>
-                                                      <FontFamily>Segoe UI</FontFamily>
-                                                    </Style>
-                                                  </TextRun>
-                                                </TextRuns>
-                                                <Style />
-                                              </Paragraph>
-                                            </Paragraphs>
-                                            <rd:DefaultName>textbox6</rd:DefaultName>
-                                            <ZIndex>140</ZIndex>
-                                            <Style>
-                                              <VerticalAlign>Top</VerticalAlign>
-                                              <PaddingLeft>5pt</PaddingLeft>
-                                              <PaddingRight>5pt</PaddingRight>
-                                            </Style>
-                                          </Textbox>
-                                          <ColSpan>5</ColSpan>
-                                        </CellContents>
-                                      </TablixCell>
-                                      <TablixCell />
-                                      <TablixCell />
-                                      <TablixCell />
-                                      <TablixCell />
-                                      <TablixCell>
-                                        <CellContents>
-                                          <Textbox Name="Textbox54">
-                                            <CanGrow>true</CanGrow>
-                                            <KeepTogether>true</KeepTogether>
-                                            <Paragraphs>
-                                              <Paragraph>
-                                                <TextRuns>
-                                                  <TextRun>
-                                                    <Value />
-                                                    <Style>
-                                                      <FontSize>7pt</FontSize>
-                                                      <Color>Red</Color>
-                                                    </Style>
-                                                  </TextRun>
-                                                </TextRuns>
-                                                <Style />
-                                              </Paragraph>
-                                            </Paragraphs>
-                                            <rd:DefaultName>Textbox54</rd:DefaultName>
-                                            <Style>
-                                              <PaddingLeft>5pt</PaddingLeft>
-                                            </Style>
-                                          </Textbox>
-                                        </CellContents>
-                                      </TablixCell>
-                                    </TablixCells>
-                                  </TablixRow>
-                                  <TablixRow>
-                                    <Height>0.35278cm</Height>
+                                    <Height>0.67028cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -3200,13 +3109,6 @@
                                         <TablixMembers>
                                           <TablixMember>
                                             <Visibility>
-                                              <Hidden>=Iif(Fields!SalesLineType_SalesInvLine.Value = " ", false, true)</Hidden>
-                                            </Visibility>
-                                            <KeepWithGroup>After</KeepWithGroup>
-                                            <KeepTogether>true</KeepTogether>
-                                          </TablixMember>
-                                          <TablixMember>
-                                            <Visibility>
                                               <Hidden>=Iif(Fields!SalesLineType_SalesInvLine.Value = " ", true, false)</Hidden>
                                             </Visibility>
                                             <KeepWithGroup>After</KeepWithGroup>
@@ -3330,7 +3232,7 @@
                                 </Filter>
                               </Filters>
                               <Top>0.33334in</Top>
-                              <Height>8.96072cm</Height>
+                              <Height>8.85489cm</Height>
                               <Width>18.0389cm</Width>
                               <ZIndex>1</ZIndex>
                               <Style />
@@ -4347,8 +4249,6 @@ Cstr(Fields!ShipmentMethodDescriptionCaption.Value)
               <Value>=First(Fields!CompanyPicture.Value, "DataSet_Result")</Value>
               <MIMEType>image/jpeg</MIMEType>
               <Sizing>FitProportional</Sizing>
-              <Top>0cm</Top>
-              <Left>0cm</Left>
               <Height>1.8cm</Height>
               <Width>5.3cm</Width>
               <ZIndex>16</ZIndex>
@@ -4479,7 +4379,6 @@ Cstr(Fields!ShipmentMethodDescriptionCaption.Value)
               </Paragraphs>
               <rd:DefaultName>Textbox15</rd:DefaultName>
               <Top>2.17889cm</Top>
-              <Left>0cm</Left>
               <Height>0.3906cm</Height>
               <Width>17.91399cm</Width>
               <ZIndex>20</ZIndex>
