@@ -62,6 +62,22 @@ page 50115 "SQ&SO Import"
                 {
                     ApplicationArea = all;
                 }
+                field("Currency Code"; Rec."Currency Code")
+                {
+                    ApplicationArea = all;
+                }
+                field("Remarks"; Rec."Remarks")
+                {
+                    ApplicationArea = all;
+                }
+                field("Save Customer Order No."; Rec."Save Customer Order No.")
+                {
+                    ApplicationArea = all;
+                }
+                field("Customer Item No."; Rec."Customer Item No.")
+                {
+                    ApplicationArea = all;
+                }
                 field(Status; Rec.Status)
                 {
                 }
@@ -108,6 +124,10 @@ page 50115 "SQ&SO Import"
                         RecSalesHeader: Record "Sales Header";
                         RecCustomer: Record Customer;
                         RecItem: Record Item;
+                        RecSQSOImport: Record "SQ&SO Import";
+                        GroupKey: Integer;
+                        GroupCurrency: Code[10];
+                        CurrencyDict: Dictionary of [Integer, Code[10]];
                     begin
                         Rec.Reset();
                         if not Rec.IsEmpty then begin
@@ -160,6 +180,7 @@ page 50115 "SQ&SO Import"
                                         Rec."Customer No." := '';
                                         Rec."Order Date" := 0D;
                                         Rec."Item No." := '';
+                                        Rec."Currency Code" := '';
                                         Rec.Status := Rec.Status::Validated;
                                         Rec."Error Description" := '';
                                         Rec.Modify();
@@ -186,6 +207,15 @@ page 50115 "SQ&SO Import"
                                         ErrorDescription += 'Item is blocked.';
                                         HasError := true;
                                     end;
+                                    if RecItem.FindFirst() then begin
+                                        if (RecItem."Customer Item No." <> '')
+                                        and (Rec."Customer Item No." <> '')
+                                        and (RecItem."Customer Item No." <> Rec."Customer Item No.") then begin
+                                            ErrorDescription += 'Customer Item No. does not match.';
+                                            HasError := true;
+                                        end;
+                                    end;
+
                                     /* Just check the Blocked field currently
                                     if RecItem."Sales Blocked" then begin
                                         ErrorDescription += 'Item is blocked.';
@@ -207,9 +237,40 @@ page 50115 "SQ&SO Import"
                                         Rec."Error Description" := '';
                                         Rec.Modify();
                                     end;
+
+                                    if Rec."Document Type" = Rec."Document Type"::SO then begin
+                                        if not CurrencyDict.ContainsKey(Rec."Grouping Key") then begin
+                                            CurrencyDict.Add(Rec."Grouping Key", Rec."Currency Code");
+                                        end;
+                                    end;
+
                                 end;
                             until Rec.Next() = 0;
                         end;
+
+                        if CurrencyDict.Count > 0 then begin
+                            foreach GroupKey in CurrencyDict.Keys() do begin
+                                CurrencyDict.Get(GroupKey, GroupCurrency);
+
+                                RecSQSOImport.Reset();
+                                RecSQSOImport.SetRange("Document Type", RecSQSOImport."Document Type"::SO);
+                                RecSQSOImport.SetRange("Grouping Key", GroupKey);
+                                RecSQSOImport.SetFilter("Currency Code", '<>%1', GroupCurrency);
+                                if not RecSQSOImport.IsEmpty() then begin
+
+                                    RecSQSOImport.Reset();
+                                    RecSQSOImport.SetRange("Document Type", RecSQSOImport."Document Type"::SO);
+                                    RecSQSOImport.SetRange("Grouping Key", GroupKey);
+                                    if RecSQSOImport.FindSet() then
+                                        repeat
+                                            RecSQSOImport.Status := RecSQSOImport.Status::Error;
+                                            RecSQSOImport."Error Description" := RecSQSOImport."Error Description" + 'Multiple Currency Codes found.';
+                                            RecSQSOImport.Modify();
+                                        until RecSQSOImport.Next() = 0;
+                                end;
+                            end;
+                        end;
+
                     end;
                 }
                 action("Carry Out")

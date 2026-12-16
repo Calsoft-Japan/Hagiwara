@@ -86,6 +86,10 @@ codeunit 50115 "SQ&SO Import"
         DocumentNoStr: Text;
         LineNoStr: Text;
         LineNo: Integer;
+        CurrencyCodeStr: Text;
+        RemarksStr: Text;
+        SaveCustomerOrderNoStr: Text;
+        CustomerItemNoStr: Text;
     begin
         RowNo := 0;
         ColNo := 0;
@@ -105,7 +109,7 @@ codeunit 50115 "SQ&SO Import"
             Error(ExcelFileEmptyError);
         end;
 
-        if MaxColNo <> 12 then begin
+        if MaxColNo <> 16 then begin
             Error(ExcelColNoError);
         end;
 
@@ -123,6 +127,10 @@ codeunit 50115 "SQ&SO Import"
             QuantityStr := GetValueAtCell(RowNo, 10).Trim();
             DocumentNoStr := GetValueAtCell(RowNo, 11).Trim();
             LineNoStr := GetValueAtCell(RowNo, 12).Trim();
+            CurrencyCodeStr := GetValueAtCell(RowNo, 13).Trim();
+            RemarksStr := GetValueAtCell(RowNo, 14).Trim();
+            SaveCustomerOrderNoStr := GetValueAtCell(RowNo, 15).Trim();
+            CustomerItemNoStr := GetValueAtCell(RowNo, 16).Trim();
 
             Clear(GroupingKey);
             Clear(OrderDate);
@@ -224,6 +232,10 @@ codeunit 50115 "SQ&SO Import"
             RecSQSOImportInsert."Quantity" := Quantity;
             RecSQSOImportInsert."Document No." := DocumentNoStr;
             RecSQSOImportInsert."Line No." := LineNo;
+            RecSQSOImportInsert."Currency Code" := CurrencyCodeStr;
+            RecSQSOImportInsert.Remarks := RemarksStr;
+            RecSQSOImportInsert."Save Customer Order No." := SaveCustomerOrderNoStr;
+            RecSQSOImportInsert."Customer Item No." := CustomerItemNoStr;
             RecSQSOImportInsert.Status := RecSQSOImportInsert.Status::Pending;
             RecSQSOImportInsert."Error Description" := '';
             RecSQSOImportInsert.Insert();
@@ -314,6 +326,8 @@ codeunit 50115 "SQ&SO Import"
                         if RecSQSOImport."Shipment Date" <> 0D then begin
                             RecSalesLine.Validate("Shipment Date", RecSQSOImport."Shipment Date");
                         end;
+                        RecSalesLine.Validate(Remarks, RecSQSOImport.Remarks);
+                        RecSalesLine.Validate("Save Customer Order No.", RecSQSOImport."Save Customer Order No.");
                         if RecSalesLine."Document Type" = RecSalesLine."Document Type"::Order then begin
                             RecSalesLine.Validate("Approved Quantity", RecSalesLine.Quantity);
                             RecSalesLine.Validate("Approved Unit Price", RecSalesLine."Unit Price");
@@ -359,6 +373,7 @@ codeunit 50115 "SQ&SO Import"
                     //RecSalesHeader.Insert(true);
                     RecSalesHeader.Validate("Sell-to Customer No.", RecSQSOImport."Customer No.");
                     RecSalesHeader.Validate("Bill-to Customer No.", RecSQSOImport."Customer No.");
+                    RecSalesHeader.Validate("Currency Code", RecSQSOImport."Currency Code");
                     RecSalesHeader.Validate("External Document No.", RecSQSOImport."Customer Order No.");
                     RecSalesHeader.Validate("Your Reference", RecSQSOImport."Customer Order No.");
                     if (RecSQSOImport."Order Date" <> 0D) then begin
@@ -424,12 +439,15 @@ codeunit 50115 "SQ&SO Import"
                 RecSalesLine.Validate(Type, RecSalesLine.Type::Item);
                 RecSalesLine.Validate("No.", RecSQSOImport."Item No.");
                 RecSalesLine.Validate(Quantity, RecSQSOImport.Quantity);
+                //RecSalesLine.Validate("Currency Code", RecSQSOImport."Currency Code");
                 if (RecSQSOImport."Requested Delivery Date" <> 0D) then begin
                     RecSalesLine.Validate("Requested Delivery Date_1", RecSQSOImport."Requested Delivery Date");
                 end;
                 if (RecSQSOImport."Shipment Date" <> 0D) then begin
                     RecSalesLine.Validate("Shipment Date", RecSQSOImport."Shipment Date");
                 end;
+                RecSalesLine.Validate(Remarks, RecSQSOImport.Remarks);
+                RecSalesLine.Validate("Save Customer Order No.", RecSQSOImport."Save Customer Order No.");
                 if RecSalesLine."Document Type" = RecSalesLine."Document Type"::Order then begin
                     RecSalesLine.Validate("Approved Quantity", RecSalesLine.Quantity);
                     RecSalesLine.Validate("Approved Unit Price", RecSalesLine."Unit Price");
