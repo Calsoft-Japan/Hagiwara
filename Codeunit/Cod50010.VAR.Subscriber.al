@@ -23,5 +23,19 @@ codeunit 50010 "VAR Subscriber"
             Handled := true;
     end;
 
+    /// <summary>
+    /// During Renesas PO Interface Quantity update processing, do not update Direct Unit Cost.
+    /// Ticket No.: T20261124.0001
+    /// </summary>
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterUpdateVendorItemNoFromItemReference, '', false, false)]
+    local procedure DoOnAfterUpdateVendorItemNoFromItemReference(var Rec: Record "Purchase Line"; xRec: Record "Purchase Line")
+    var
+        recItem: Record Item;
+    begin
+        if recItem.Get(Rec."No.") then begin
+            Rec."Vendor Item No." := recItem."Vendor Item No.";
+        end;
+    end;
+
 }
 
