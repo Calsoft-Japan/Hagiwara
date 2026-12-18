@@ -6,6 +6,10 @@ pageextension 59307 PurchOrderListExt extends "Purchase Order List"
 
         addafter("Buy-from Vendor Name")
         {
+            field("Sell-to Customer No."; Rec."Sell-to Customer No.")
+            {
+                ApplicationArea = all;
+            }
             field("Approval Status"; rec."Approval Status")
             {
                 ApplicationArea = all;

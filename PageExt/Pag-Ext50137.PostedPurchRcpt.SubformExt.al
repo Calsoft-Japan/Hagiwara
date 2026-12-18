@@ -12,6 +12,14 @@ pageextension 50137 PostedPurchRcptSubformExt extends "Posted Purchase Rcpt. Sub
             {
                 ApplicationArea = all;
             }
+            field("CO No."; Rec."CO No.")
+            {
+                ApplicationArea = all;
+            }
+            field("Customer Item No."; Rec."Customer Item No.")
+            {
+                ApplicationArea = all;
+            }
         }
 
         addafter("Quantity")
