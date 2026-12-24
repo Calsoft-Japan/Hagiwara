@@ -43,7 +43,7 @@ tableextension 50037 "Sales Line Ext" extends "Sales Line"
 
             end;
         }
-        field(50021; "OEM Name"; Text[50])
+        field(50021; "OEM Name"; Text[100])
         {
             // cleaned
         }

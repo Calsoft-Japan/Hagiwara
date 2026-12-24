@@ -6,7 +6,7 @@ tableextension 50110 "Sales Shipment Header Ext" extends "Sales Shipment Header"
         {
             // cleaned
         }
-        field(50011; "OEM Name"; Text[50])
+        field(50011; "OEM Name"; Text[100])
         {
             // cleaned
         }

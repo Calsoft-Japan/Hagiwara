@@ -35,7 +35,7 @@ tableextension 50111 "Sales Shipment Line Ext" extends "Sales Shipment Line"
             TableRelation = Customer."No." WHERE("Customer Type" = CONST(OEM));
             // cleaned
         }
-        field(50021; "OEM Name"; Text[50])
+        field(50021; "OEM Name"; Text[100])
         {
             // cleaned
         }

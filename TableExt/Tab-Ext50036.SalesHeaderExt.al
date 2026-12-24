@@ -72,7 +72,7 @@ tableextension 50036 "Sales Header Ext" extends "Sales Header"
                     "OEM Name" := '';
             end;
         }
-        field(50011; "OEM Name"; Text[50])
+        field(50011; "OEM Name"; Text[100])
         {
             // cleaned
         }

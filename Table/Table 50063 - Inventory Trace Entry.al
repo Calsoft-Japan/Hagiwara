@@ -62,7 +62,7 @@ table 50063 "Inventory Trace Entry"
         {
             // cleaned
         }
-        field(14; "OEM Name"; Text[50])
+        field(14; "OEM Name"; Text[100])
         {
             // cleaned
         }
