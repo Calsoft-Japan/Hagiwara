@@ -23,7 +23,7 @@ tableextension 50115 "Sales Cr.Memo Line Ext" extends "Sales Cr.Memo Line"
             TableRelation = Customer."No." WHERE("Customer Type" = CONST(OEM));
             // cleaned
         }
-        field(50021; "OEM Name"; Text[50])
+        field(50021; "OEM Name"; Text[100])
         {
             // cleaned
         }

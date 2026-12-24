@@ -6,7 +6,7 @@ tableextension 50112 "Sales Invoice Header Ext" extends "Sales Invoice Header"
         {
             Caption = 'OEM No.';
         }
-        field(50011; "OEM Name"; Text[50])
+        field(50011; "OEM Name"; Text[100])
         {
             Caption = 'OEM Name';
         }
