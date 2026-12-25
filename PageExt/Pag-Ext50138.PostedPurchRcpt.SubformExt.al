@@ -12,6 +12,10 @@ pageextension 50138 PostedPurchInvSubformExt extends "Posted Purch. Invoice Subf
             {
                 ApplicationArea = all;
             }
+            field("Customer Item No."; Rec."Customer Item No.")
+            {
+                ApplicationArea = all;
+            }
         }
     }
 }
