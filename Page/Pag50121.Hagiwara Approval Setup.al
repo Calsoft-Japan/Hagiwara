@@ -74,7 +74,10 @@ page 50121 "Hagiwara Approval Setup"
                 {
                     ApplicationArea = all;
                 }
-
+                field("SO Import"; Rec."SO Import")
+                {
+                    ApplicationArea = all;
+                }
             }
             group(Numbering)
             {

@@ -87,6 +87,10 @@ table 50121 "Hagiwara Approval Setup"
         {
             ToolTip = 'The Environment URL for On-Premise server. Format: https://servername:portname/BCInstanceName/. e.g. https://hagiwaranav.eastasia.cloudapp.azure.com/Live/';
         }
+        field(31; "SO Import"; Boolean)
+        {
+            InitValue = false;
+        }
 
         field(51; "Inprogress Item"; Boolean)
         {
